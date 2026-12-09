@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120239-D98E-MilitaruQ2FiniteCenterlessRackQuandle",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is every finite group $G$ with trivial center isomorphic to the full automorphism group of some finite rack? Does the assertion also hold with a finite quandle as the realizing object?",
+          "title": "Militaru’s Question 2 on realizing finite centerless groups by racks and quandles",
+          "value": "The question asks whether a trivial center suffices for finite realization as a full automorphism group. The answer constrains both classifications in Question 1."
+        },
+        "zh": {
+          "statement": "每个中心平凡的有限群 $G$ 是否都同构于某个有限 rack 的全自同构群？若要求实现它的是有限 quandle，命题是否仍成立？",
+          "title": "Militaru 问题 2：有限平凡中心群的 rack 与 quandle 实现",
+          "value": "此题考察中心平凡能否保证一个有限群可实现为有限 rack 或有限 quandle 的全自同构群。答案为问题 1 的两项分类提供约束。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gigel Militaru"
+        ],
+        "locator": "arXiv:2612.01235v1, §4, p. 16, Question 2, both the finite-rack and finite-quandle alternatives.",
+        "path": "README.md",
+        "prior_credit": "Gigel Militaru poses both alternatives in the cited preprint. TrureTuring’s Militaru.result gives a centerless group of order 1280 that refutes both alternatives.\n\nGigel Militaru 在所引预印本中提出两个实现问题。TrureTuring 的 Militaru.result 给出一个中心平凡的 1280 阶群，同时否定两个分支。",
+        "revision": "841a06ec9d03293bccbe9b06968d2077055911be",
+        "sha256": "76b94cb966c6cf53b527b58cf80fc31a629816ffbe0a079bda0968fa720e76c4"
+      },
+      "state": "preparing",
+      "target_digest": "1ac9edf2160b50830e022712f0b241e6dfacba0e4f712e7a916b25681e31a3f7"
+    }
+  }
 }
