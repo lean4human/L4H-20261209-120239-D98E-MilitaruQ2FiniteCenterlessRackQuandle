@@ -24,6 +24,30 @@
           "value": "此题考察中心平凡能否保证一个有限群可实现为有限 rack 或有限 quandle 的全自同构群。答案为问题 1 的两项分类提供约束。"
         }
       },
+      "review": {
+        "boundary_cases": "The trivial group satisfies the hypothesis and is realized by the singleton rack and quandle. An empty realization, if allowed, adds only that same isomorphism type. Nontrivial-center groups lie outside the hypothesis.",
+        "correspondence": {
+          "conclusion": "The frozen Lean proposition places the source alternative inside the universal quantifier. Every quandle witness gives a rack witness, and the negated disjunction excludes both witnesses for the same counterexample.",
+          "correspondence": "Lean uses the center-equals-bottom hypothesis and separately quantifies over the carrier and its structure in each finite branch. A nonempty type of multiplicative equivalences expresses the required group isomorphism.",
+          "definitions": "Pages four and five define the full operation-preserving bijection group, the bijective right translations and right self-distributivity of a rack, and the additional quandle identity.",
+          "hypotheses": "The source quantifies over every finite group with trivial center. Each realizing carrier must be finite and may depend on the group.",
+          "reviewer": "site-review-sWJt89jQHsnI_sc52p8tvjneTRzsGGQXpyUQncUy7jE",
+          "scope": "This is the external Question Two. It includes both listed alternatives. Question One's classification, the separate question on simple groups, and Question Four have their own scopes.",
+          "source_statement": "Gigel Militaru's December 2026 first arXiv version asks Question Two in Section Four on page sixteen. Its two finite realizations are stated using an explicit alternative."
+        },
+        "dependencies": "The target imports the Mathlib definitions of shelves, racks, quandles, finiteness and group center. Its full automorphism subgroup is defined locally. The separate proof handoff cites the fixed upstream refutation.",
+        "domains": "Groups and realizing structures are finite. Every abstract finite group or finite carrier can be represented by an isomorphic type at the universe used by the frozen target, with structure transported along the underlying bijection.",
+        "evidence": {
+          "audit_sha256": "21df243b91391fce83352f420e7e5ea19ee10fdee443bd2f65ae15cbd713bbd5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b9b7ec6068c32863eb2a57b5ce2e8fea283715b496d08c44f8242ef573cb4053"
+        },
+        "nonvacuity": "The centerless domain includes the one-element group and nontrivial finite groups such as the symmetric group on three letters. The later fixed refutation supplies a centerless group of order 1280.",
+        "preparer": "site-publication-841a06ec9d03293bccbe9b06968d2077055911be",
+        "reviewer": "site-review-sWJt89jQHsnI_sc52p8tvjneTRzsGGQXpyUQncUy7jE",
+        "source_sha256": "76b94cb966c6cf53b527b58cf80fc31a629816ffbe0a079bda0968fa720e76c4",
+        "target_digest": "1ac9edf2160b50830e022712f0b241e6dfacba0e4f712e7a916b25681e31a3f7"
+      },
       "source": {
         "authors": [
           "Gigel Militaru"
@@ -34,7 +58,7 @@
         "revision": "841a06ec9d03293bccbe9b06968d2077055911be",
         "sha256": "76b94cb966c6cf53b527b58cf80fc31a629816ffbe0a079bda0968fa720e76c4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ac9edf2160b50830e022712f0b241e6dfacba0e4f712e7a916b25681e31a3f7"
     }
   }
