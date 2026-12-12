@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The trivial group has trivial center and remains within the domain. A group with nontrivial center does not trigger the implication.",
+      "clause": "finite-centerless-groups",
+      "conclusion": "For each group meeting these hypotheses, the asserted conclusion is the disjunction of the two finite realization alternatives.",
+      "definitions": "The bottom subgroup consists of the identity alone, so equality with Subgroup.center is exactly the trivial-center condition.",
+      "dependencies": "Mathlib supplies Group, Finite and Subgroup.center. The group hypotheses need no result from the later formal refutation.",
+      "hypotheses": "An arbitrary group is assumed finite and is subjected to the implication only when its center equals the trivial subgroup.",
+      "nonvacuity": "The one-element group and the symmetric group on three letters both meet the hypotheses, so the domain is inhabited.",
+      "quantifiers": "The carrier G, its group structure and its finiteness are bound universally before either choice of a realizing carrier.",
+      "scope_and_credit": "The hypotheses reproduce Gigel Militaru's Question Two on page sixteen of the original preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton rack realizes the trivial group. Allowing an empty rack adds no group isomorphism type because its permutation group is trivial.",
+      "clause": "finite-rack-realization",
+      "conclusion": "The first branch asserts the existence of a multiplicative equivalence from the given group to the full rack automorphism group.",
+      "definitions": "The shelf underlying the chosen rack determines the operation on which the full automorphism subgroup is defined.",
+      "dependencies": "Rack and its underlying shelf come from Mathlib. The exact operation-preserving permutation subgroup is defined in the target.",
+      "hypotheses": "The ambient group is finite with trivial center. This branch independently requires the chosen rack carrier to be finite.",
+      "nonvacuity": "A singleton with its unique binary operation provides a finite rack and an actual example of the asserted realization.",
+      "quantifiers": "The rack carrier and the rack structure are existential witnesses chosen after the universally quantified group.",
+      "scope_and_credit": "This is the finite rack alternative in Militaru's Question Two. Question One has the broader scope of a classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-element quandle supplies the trivial realization. Forgetting idempotence gives a rack realization on the same carrier.",
+      "clause": "finite-quandle-realization",
+      "conclusion": "The second alternative asserts a multiplicative equivalence with the full automorphism group of a finite quandle.",
+      "definitions": "For a quandle the projections through its underlying rack to its shelf preserve the same operation and hence the same full automorphism group.",
+      "dependencies": "Mathlib supplies Quandle and the rack and shelf projections. The target uses the same full automorphism subgroup in both options.",
+      "hypotheses": "The group still has to be finite with trivial center. The quandle witness carries its own finiteness requirement.",
+      "nonvacuity": "The singleton operation is idempotent and forms a finite quandle, so the range of quandle witnesses is inhabited.",
+      "quantifiers": "The quandle carrier and quandle operation are independently chosen witnesses for the same universally quantified group.",
+      "scope_and_credit": "This is Militaru's quandle alternative in Question Two. Question Three independently adds the simple and nonabelian group hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated variables, including equal right arguments, are covered by the same identities. A singleton satisfies every rack axiom.",
+      "clause": "rack-axioms",
+      "conclusion": "The Rack structure enforces the paper's bijective right translations and its right self-distributive identity.",
+      "definitions": "The paper's operation with right argument y is expressed by Shelf.act y x, with the acting argument written first in Lean.",
+      "dependencies": "Mathlib's Rack and Shelf implement the relevant laws. Rack.act' and Shelf.self_distrib are used with this orientation in the registered upstream Lean module.",
+      "hypotheses": "A rack witness packages the shelf operation and invertible translations, with carrier finiteness imposed separately in the realization branch.",
+      "nonvacuity": "On any finite set, the operation that returns its first input gives a rack and each right translation is the identity.",
+      "quantifiers": "Bijectivity holds for every fixed right argument. Right self-distributivity holds for every triple in the carrier.",
+      "scope_and_credit": "The conventions come from Militaru's preliminaries on page four, including the definition of the right translation and Equation One dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the singleton, idempotence holds for its unique element. For the empty carrier the identity holds vacuously and yields only the trivial automorphism group.",
+      "clause": "quandle-idempotence",
+      "conclusion": "The second branch retains all required quandle structure and computes the automorphism group from its inherited operation.",
+      "definitions": "A quandle is a rack with idempotent operation. The two operation arguments coincide in the added law.",
+      "dependencies": "Mathlib's Quandle extends Rack, and the projections identify the operation used by the full automorphism group.",
+      "hypotheses": "The quandle structure includes every rack law together with idempotence. Finiteness is a separate conjunct for the chosen carrier.",
+      "nonvacuity": "The operation projecting to the first input is idempotent and gives a quandle on any finite set, including a singleton.",
+      "quantifiers": "Idempotence ranges over every element of the chosen carrier. The chosen carrier and quandle structure are bound existentially.",
+      "scope_and_credit": "The additional law is the first sentence on page five in Militaru's subsection on racks and quandles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is always included. On a trivial rack every permutation preserves the operation, so the group is the full symmetric group in that case.",
+      "clause": "full-automorphism-group",
+      "conclusion": "Both realization branches use the full operation-preserving subgroup, and each requires an isomorphism of groups with it.",
+      "definitions": "Permutations are self-bijections with composition as multiplication. The carrier of fullAut selects exactly the permutations preserving the shelf operation.",
+      "dependencies": "Mathlib's Equiv.Perm provides the ambient permutation group and Subgroup provides its inherited group operation.",
+      "hypotheses": "Each branch supplies a shelf from its chosen structure. Shelf data suffice for defining all bijections that preserve the operation.",
+      "nonvacuity": "The target gives identity, composition and inverse closure in the subgroup definition, and the identity is a witness to nonemptiness.",
+      "quantifiers": "The carrier of the subgroup includes every permutation satisfying the displayed preservation law for all ordered pairs of carrier elements.",
+      "scope_and_credit": "This is the full automorphism group defined in Militaru's Section One on page four. The later formal refutation uses the same subgroup predicate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9b7ec6068c32863eb2a57b5ce2e8fea283715b496d08c44f8242ef573cb4053",
+  "repository": "lean4human/L4H-20261209-120239-D98E-MilitaruQ2FiniteCenterlessRackQuandle",
+  "reviewer_operation": "site-review-sWJt89jQHsnI_sc52p8tvjneTRzsGGQXpyUQncUy7jE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full sentence of Question Two on page sixteen ranges over every finite group with trivial center and asks for realization by a finite rack or a finite quandle. Both witness branches quantify independently over their finite carriers and operations and use the full group of operation-preserving bijections. The earlier definitions supply the bijective right translations, the self-distributive identity and quandle idempotence. The frozen target expresses this per-group disjunction. Forgetting quandle idempotence supplies the corresponding rack witness, and one group failing the disjunction fails both original alternatives. The preprint supplies the question and definitions. The later Trureturing declaration separately establishes its negation.",
+  "source_digest": "76b94cb966c6cf53b527b58cf80fc31a629816ffbe0a079bda0968fa720e76c4",
+  "target_id": "proposition"
+}
